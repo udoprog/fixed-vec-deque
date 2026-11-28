@@ -112,10 +112,10 @@
 //! }
 //! ```
 //!
-//! [`push_back`]: https://docs.rs/fixed-vec-deque/latest/fixed_vec_deque/struct.FixedVecDeque.html#method.push_back
-//! [`push_front`]: https://docs.rs/fixed-vec-deque/latest/fixed_vec_deque/struct.FixedVecDeque.html#method.push_front
-//! [`pop_back`]: https://docs.rs/fixed-vec-deque/latest/fixed_vec_deque/struct.FixedVecDeque.html#method.pop_back
-//! [`pop_front`]: https://docs.rs/fixed-vec-deque/latest/fixed_vec_deque/struct.FixedVecDeque.html#method.pop_front
+//! [`push_back`]: FixedVecDeque::push_back
+//! [`push_front`]: FixedVecDeque::push_front
+//! [`pop_back`]: FixedVecDeque::pop_back
+//! [`pop_front`]: FixedVecDeque::pop_front
 
 #![cfg_attr(nightly, feature(test))]
 
