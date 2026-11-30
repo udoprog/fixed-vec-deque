@@ -13,20 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  msrv:
+  build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: dtolnay/rust-toolchain@1.59
+    - uses: dtolnay/rust-toolchain@stable
     - run: cargo build --lib
+    - run: cargo build --lib --all-features
+    - run: cargo build --lib --no-default-features
 
   test:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
-    - run: cargo test --all-targets
-    - run: cargo test --doc
+    - run: cargo test --all-targets --all-features
+    - run: cargo test --doc --all-features
 
   clippy:
     runs-on: ubuntu-latest
@@ -45,3 +47,10 @@ jobs:
       with:
         components: rustfmt
     - run: cargo fmt --check --all
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: dtolnay/rust-toolchain@1.59
+    - run: cargo build --lib --all-features
